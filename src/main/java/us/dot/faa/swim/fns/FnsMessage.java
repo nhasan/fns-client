@@ -24,7 +24,9 @@ import net.opengis.gml.TimePeriodType;
 import us.dot.faa.swim.fns.aixm.AixmUtilities;
 
 public class FnsMessage {
-    private int fns_id;
+    // The FNS ID, from the AIXM message ID. NOTAMs from the FAA's NOTAM
+    // Management Service have 16-digit IDs, too big for an int.
+    private long fns_id;
     private long correlationId;
     private Timestamp issuedTimestamp;
     private Timestamp updatedTimestamp;
@@ -58,7 +60,7 @@ public class FnsMessage {
             AIXMBasicMessageType aixmBasicMessage = (AIXMBasicMessageType) JAXBIntrospector
                     .getValue(jaxb_FNSNOTAM_Unmarshaller.unmarshal(reader));
 
-            this.fns_id = Integer.parseInt(aixmBasicMessage.getId().split("_")[2]);
+            this.fns_id = Long.parseLong(aixmBasicMessage.getId().split("_")[2]);
 
             for (Node element : aixmBasicMessage.getAny()) {
                 BasicMessageMemberAIXMPropertyType basicMessageMemberAIXMPropertyType = jaxb_FNSNOTAM_Unmarshaller
@@ -160,7 +162,7 @@ public class FnsMessage {
     }
 
     // getters
-    public int getFNS_ID() {
+    public long getFNS_ID() {
         return this.fns_id;
     }
 
@@ -229,7 +231,7 @@ public class FnsMessage {
     }
 
     // setters
-    public void setFNS_ID(final int fnsId) {
+    public void setFNS_ID(final long fnsId) {
         this.fns_id = fnsId;
     }
 
