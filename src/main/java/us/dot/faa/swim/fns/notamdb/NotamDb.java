@@ -125,7 +125,7 @@ public class NotamDb {
 		Connection conn = getDBConnection();
 		try {
 			logger.info("Creating new NOTAMS Table");
-			final String createQuery = "CREATE TABLE " + this.config.table + "(fnsid int primary key, "
+			final String createQuery = "CREATE TABLE " + this.config.table + "(fnsid bigint primary key, "
 					+ "correlationId bigint, issuedTimestamp timestamp, storedTimeStamp timestamp, "
 					+ "updatedTimestamp timestamp, validFromTimestamp timestamp, validToTimestamp timestamp, "
 					+ "classification varchar(4), locationDesignator varchar(12), notamAccountability varchar(12), "
